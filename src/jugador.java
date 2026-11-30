@@ -35,6 +35,7 @@ public class jugador implements Runnable {
             int numeroSecreto = aleatorio.nextInt(100) + 1;
 
             int intentos = 0;
+            String nombre = "";
 
             System.out.println("numero secreto generado");
 
@@ -53,6 +54,19 @@ public class jugador implements Runnable {
                 mensaje = mensaje.trim();
 
                 System.out.println("mensaje recibido: " + mensaje);
+
+                // obtenemos el nombre del jugador
+                if (mensaje.startsWith("HOLA ")) {
+
+                    nombre = mensaje.substring(5).trim();
+
+                    salida.println("OK Hola, " + nombre);
+
+                    System.out.println("jugador identificado: " + nombre);
+
+                    continue;
+
+                }
 
                 // comprobamos si el cliente quiere salir
                 if (mensaje.equalsIgnoreCase("ADIOS")) {

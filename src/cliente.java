@@ -42,7 +42,17 @@ public class cliente {
 
             }
 
-            System.out.println("bienvenido " + nombre);
+            // enviamos el nombre al servidor
+            salida.println("HOLA " + nombre);
+
+            String saludo = entrada.readLine();
+
+            if (saludo == null) {
+                return;
+            }
+
+            System.out.println("servidor: " + saludo);
+
             System.out.println("adivina el numero del 1 al 100");
             System.out.println("escribe ADIOS para salir");
 
