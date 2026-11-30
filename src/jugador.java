@@ -8,7 +8,7 @@ import java.net.SocketException;
 import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
-public class jugador {
+public class jugador implements Runnable {
 
     private final Socket cliente;
 
@@ -16,7 +16,8 @@ public class jugador {
         this.cliente = cliente;
     }
 
-    public void atenderCliente() {
+    @Override
+    public void run() {
 
         try (Socket conexion = cliente;
              BufferedReader entrada = new BufferedReader(

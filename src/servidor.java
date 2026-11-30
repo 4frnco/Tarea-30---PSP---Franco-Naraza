@@ -21,7 +21,7 @@ public class servidor {
 
                 jugador partida = new jugador(cliente);
 
-                partida.atenderCliente();
+                partida.run();
 
             }
 
