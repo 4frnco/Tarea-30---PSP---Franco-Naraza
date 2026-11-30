@@ -12,6 +12,8 @@ public class servidor {
 
             System.out.println("servidor iniciado en el puerto " + PUERTO);
 
+            int contadorJugadores = 0;
+
             // esperamos nuevas conexiones continuamente
             while (true) {
 
@@ -19,9 +21,15 @@ public class servidor {
 
                 Socket cliente = servidor.accept();
 
+                contadorJugadores++;
+
                 jugador partida = new jugador(cliente);
 
-                partida.run();
+                // creamos un hilo para cada jugador
+                Thread hilo = new Thread(partida,
+                        "jugador-" + contadorJugadores);
+
+                hilo.start();
 
             }
 
