@@ -26,6 +26,23 @@ public class cliente {
                              StandardCharsets.UTF_8), true)) {
 
             System.out.println("conectado al servidor");
+
+            // solicitamos el nombre del jugador
+            String nombre = "";
+
+            while (nombre.isEmpty()) {
+
+                System.out.print("introduce tu nombre: ");
+
+                if (!teclado.hasNextLine()) {
+                    return;
+                }
+
+                nombre = teclado.nextLine().trim();
+
+            }
+
+            System.out.println("bienvenido " + nombre);
             System.out.println("adivina el numero del 1 al 100");
             System.out.println("escribe ADIOS para salir");
 
