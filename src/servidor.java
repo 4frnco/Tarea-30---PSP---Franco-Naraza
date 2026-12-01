@@ -8,6 +8,9 @@ public class servidor {
 
     public static void main(String[] args) {
 
+        // creamos un record compartido entre todos los jugadores
+        recordPartida recordCompartido = new recordPartida();
+
         try (ServerSocket servidor = new ServerSocket(PUERTO)) {
 
             System.out.println("servidor iniciado en el puerto " + PUERTO);
@@ -23,7 +26,7 @@ public class servidor {
 
                 contadorJugadores++;
 
-                jugador partida = new jugador(cliente);
+                jugador partida = new jugador(cliente, recordCompartido);
 
                 // creamos un hilo para cada jugador
                 Thread hilo = new Thread(partida,

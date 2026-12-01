@@ -11,9 +11,13 @@ import java.util.Random;
 public class jugador implements Runnable {
 
     private final Socket cliente;
+    private final recordPartida recordCompartido;
 
-    public jugador(Socket cliente) {
+    public jugador(Socket cliente, recordPartida recordCompartido) {
+
         this.cliente = cliente;
+        this.recordCompartido = recordCompartido;
+
     }
 
     @Override
