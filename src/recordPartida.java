@@ -3,8 +3,8 @@ public class recordPartida {
     private int mejoresIntentos = 0;
     private String mejorJugador = "";
 
-    // actualizamos el record si el jugador mejora el resultado
-    public void actualizar(String nombre, int intentos) {
+    // sincronizamos la comprobacion y actualizacion del record
+    public synchronized void actualizar(String nombre, int intentos) {
 
         if (mejoresIntentos == 0 || intentos < mejoresIntentos) {
 
@@ -14,8 +14,8 @@ public class recordPartida {
         }
     }
 
-    // consultamos el record actual
-    public String consultar() {
+    // sincronizamos la consulta del record
+    public synchronized String consultar() {
 
         if (mejoresIntentos == 0) {
 
