@@ -36,6 +36,7 @@ public class jugador implements Runnable {
 
             int intentos = 0;
             String nombre = "";
+            boolean identificado = false;
 
             System.out.println("numero secreto generado");
 
@@ -55,14 +56,32 @@ public class jugador implements Runnable {
 
                 System.out.println("mensaje recibido: " + mensaje);
 
-                // obtenemos el nombre del jugador
-                if (mensaje.startsWith("HOLA ")) {
+                // comprobamos si el jugador se ha identificado
+                if (!identificado) {
 
-                    nombre = mensaje.substring(5).trim();
+                    if (mensaje.startsWith("HOLA ")) {
 
-                    salida.println("OK Hola, " + nombre);
+                        nombre = mensaje.substring(5).trim();
 
-                    System.out.println("jugador identificado: " + nombre);
+                        if (!nombre.isEmpty()) {
+
+                            identificado = true;
+
+                            salida.println("OK Hola, " + nombre);
+
+                            System.out.println("jugador identificado: " + nombre);
+
+                        } else {
+
+                            salida.println("ERR Identifícate con HOLA");
+
+                        }
+
+                    } else {
+
+                        salida.println("ERR Identifícate con HOLA");
+
+                    }
 
                     continue;
 
