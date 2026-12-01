@@ -54,12 +54,13 @@ public class cliente {
             System.out.println("servidor: " + saludo);
 
             System.out.println("adivina el numero del 1 al 100");
+            System.out.println("escribe RECORD para consultar el record");
             System.out.println("escribe ADIOS para salir");
 
             // mantenemos la conexion durante la partida
             while (true) {
 
-                System.out.print("introduce un numero: ");
+                System.out.print("introduce un numero o comando: ");
 
                 if (!teclado.hasNextLine()) {
                     break;

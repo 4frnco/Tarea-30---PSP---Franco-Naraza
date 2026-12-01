@@ -91,6 +91,14 @@ public class jugador implements Runnable {
 
                 }
 
+                // comprobamos si el cliente quiere consultar el record
+                if (mensaje.equalsIgnoreCase("RECORD")) {
+
+                    salida.println(recordCompartido.consultar());
+                    continue;
+
+                }
+
                 // comprobamos si el cliente quiere salir
                 if (mensaje.equalsIgnoreCase("ADIOS")) {
 
@@ -135,7 +143,13 @@ public class jugador implements Runnable {
 
                 } else {
 
+                    // actualizamos el record compartido
+                    recordCompartido.actualizar(nombre, intentos);
+
                     salida.println("ACIERTO en " + intentos + " intentos");
+
+                    System.out.println(recordCompartido.consultar());
+
                     break;
 
                 }
