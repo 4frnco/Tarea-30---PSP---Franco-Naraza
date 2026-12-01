@@ -23,6 +23,8 @@ public class jugador implements Runnable {
     @Override
     public void run() {
 
+        String nombreHilo = Thread.currentThread().getName();
+
         try (Socket conexion = cliente;
              BufferedReader entrada = new BufferedReader(
                      new InputStreamReader(conexion.getInputStream(),
@@ -31,7 +33,7 @@ public class jugador implements Runnable {
                      new OutputStreamWriter(conexion.getOutputStream(),
                              StandardCharsets.UTF_8), true)) {
 
-            System.out.println("cliente conectado: "
+            System.out.println(nombreHilo + ": cliente conectado: "
                     + conexion.getInetAddress());
 
             // generamos un numero secreto para cada partida
@@ -42,7 +44,7 @@ public class jugador implements Runnable {
             String nombre = "";
             boolean identificado = false;
 
-            System.out.println("numero secreto generado");
+            System.out.println(nombreHilo + ": numero secreto generado");
 
             while (true) {
 
@@ -51,14 +53,14 @@ public class jugador implements Runnable {
                 // comprobamos si el cliente ha cerrado la conexion
                 if (mensaje == null) {
 
-                    System.out.println("cliente desconectado");
+                    System.out.println(nombreHilo + ": cliente desconectado");
                     break;
 
                 }
 
                 mensaje = mensaje.trim();
 
-                System.out.println("mensaje recibido: " + mensaje);
+                System.out.println(nombreHilo + ": mensaje recibido: " + mensaje);
 
                 // comprobamos si el jugador se ha identificado
                 if (!identificado) {
@@ -73,7 +75,8 @@ public class jugador implements Runnable {
 
                             salida.println("OK Hola, " + nombre);
 
-                            System.out.println("jugador identificado: " + nombre);
+                            System.out.println(nombreHilo
+                                    + ": jugador identificado: " + nombre);
 
                         } else {
 
@@ -157,14 +160,19 @@ public class jugador implements Runnable {
 
         } catch (SocketException e) {
 
-            System.out.println("conexion interrumpida por el cliente");
+            System.out.println(nombreHilo
+                    + ": conexion interrumpida por el cliente");
 
         } catch (IOException e) {
 
-            System.out.println("error de comunicacion: " + e.getMessage());
+            System.out.println(nombreHilo
+                    + ": error de comunicacion: " + e.getMessage());
+
+        } finally {
+
+            // mostramos la finalizacion de la partida
+            System.out.println(nombreHilo + ": partida finalizada");
 
         }
-
-        System.out.println("partida finalizada");
     }
 }
